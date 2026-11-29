@@ -1,20 +1,406 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="310" viewBox="0 0 1100 310" role="img" aria-label="Vladimir Kozik - software development, electronics and health technology">
-<defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08101e"/><stop offset=".55" stop-color="#10213b"/><stop offset="1" stop-color="#09101d"/></linearGradient>
-  <linearGradient id="line" x1="0" x2="1"><stop stop-color="#2dd4bf" stop-opacity=".05"/><stop offset=".5" stop-color="#38bdf8"/><stop offset="1" stop-color="#a78bfa" stop-opacity=".15"/></linearGradient>
-  <linearGradient id="name" x1="0" x2="1"><stop stop-color="#f8fafc"/><stop offset="1" stop-color="#9bdcff"/></linearGradient>
-  <filter id="glow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M 32 0 L 0 0 0 32" fill="none" stroke="#7dd3fc" stroke-opacity=".065" stroke-width="1"/></pattern>
-</defs>
-<rect width="1100" height="310" rx="18" fill="url(#bg)"/><rect width="1100" height="310" rx="18" fill="url(#grid)"/>
-<path d="M0 72H150L185 105H282 M0 218H180L222 177H300 M1100 78H940L890 126H820 M1100 237H950L890 190H820" fill="none" stroke="url(#line)" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M0 72H150L185 105H282" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="18 240" stroke-linecap="round" filter="url(#glow)"><animate attributeName="stroke-dashoffset" values="260;0" dur="5s" repeatCount="indefinite"/></path>
-<path d="M1100 237H950L890 190H820" fill="none" stroke="#a78bfa" stroke-width="3" stroke-dasharray="18 240" stroke-linecap="round" filter="url(#glow)"><animate attributeName="stroke-dashoffset" values="0;-260" dur="6s" repeatCount="indefinite"/></path>
-<g fill="#38bdf8"><circle cx="282" cy="105" r="4"><animate attributeName="opacity" values=".3;1;.3" dur="2.3s" repeatCount="indefinite"/></circle><circle cx="300" cy="177" r="4"/><circle cx="820" cy="126" r="4"/><circle cx="820" cy="190" r="4"><animate attributeName="opacity" values="1;.2;1" dur="2.8s" repeatCount="indefinite"/></circle></g>
-<rect x="413" y="39" width="274" height="29" rx="14.5" fill="#152b45" stroke="#23577b"/><circle cx="430" cy="53.5" r="4.5" fill="#2dd4bf"><animate attributeName="opacity" values="1;.25;1" dur="2.2s" repeatCount="indefinite"/></circle>
-<text x="548" y="58.5" fill="#b2e8ff" font-size="12" font-weight="600" letter-spacing="2" text-anchor="middle" font-family="DejaVu Sans, sans-serif">BUILDING • LEARNING • SHIPPING</text>
-<text x="550" y="143" fill="url(#name)" font-family="DejaVu Sans, sans-serif" font-size="52" font-weight="bold" text-anchor="middle">Vladimir Kozik</text>
-<text x="550" y="182" fill="#7dd3fc" font-family="DejaVu Sans, sans-serif" font-size="20" text-anchor="middle">FULL STACK DEVELOPMENT</text>
-<text x="550" y="214" fill="#b6c8df" font-family="DejaVu Sans, sans-serif" font-size="15" text-anchor="middle">Programming at UTN  /  Electronic Engineering  /  Health Tech</text>
-<g font-family="DejaVu Sans, sans-serif" font-size="12" fill="#bfeaff" text-anchor="middle"><rect x="311" y="243" width="151" height="30" rx="15" fill="#122e44" stroke="#2b6280"/><text x="386" y="262">SOFTWARE</text><rect x="474" y="243" width="151" height="30" rx="15" fill="#122e44" stroke="#2b6280"/><text x="550" y="262">ENGINEERING</text><rect x="637" y="243" width="151" height="30" rx="15" fill="#122e44" stroke="#2b6280"/><text x="713" y="262">HEALTHCARE</text></g>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1100"
+     height="310"
+     viewBox="0 0 1100 310"
+     role="img"
+     aria-labelledby="title description">
+
+  <title id="title">Vladimir Kozik</title>
+  <desc id="description">
+    Full Stack Developer and Electronic Engineering Student at UTN.
+  </desc>
+
+  <defs>
+
+    <!-- Background -->
+
+    <linearGradient id="background" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050a13"/>
+      <stop offset="50%" stop-color="#101d35"/>
+      <stop offset="100%" stop-color="#080e1a"/>
+    </linearGradient>
+
+    <radialGradient id="ambient">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity=".15"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Gradients -->
+
+    <linearGradient id="nameGradient">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="45%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#7dd3fc"/>
+    </linearGradient>
+
+    <linearGradient id="accentGradient">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+
+    <linearGradient id="circuitGradient">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity=".15"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity=".7"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity=".3"/>
+    </linearGradient>
+
+    <!-- Grid -->
+
+    <pattern id="grid"
+             width="30"
+             height="30"
+             patternUnits="userSpaceOnUse">
+
+      <path d="M30 0H0V30"
+            fill="none"
+            stroke="#7dd3fc"
+            stroke-opacity=".065"
+            stroke-width="1"/>
+
+      <circle cx="0" cy="0" r="1"
+              fill="#7dd3fc"
+              opacity=".15"/>
+
+    </pattern>
+
+    <!-- Glow -->
+
+    <filter id="glow"
+            x="-100%"
+            y="-100%"
+            width="300%"
+            height="300%">
+
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+
+    </filter>
+
+    <!-- Scan gradient -->
+
+    <linearGradient id="scanGradient"
+                    x1="0%"
+                    y1="0%"
+                    x2="0%"
+                    y2="100%">
+
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity=".08"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+
+    </linearGradient>
+
+    <clipPath id="bannerClip">
+      <rect width="1100" height="310" rx="18"/>
+    </clipPath>
+
+  </defs>
+
+  <g clip-path="url(#bannerClip)">
+
+    <!-- Background layers -->
+
+    <rect width="1100"
+          height="310"
+          fill="url(#background)"/>
+
+    <rect width="1100"
+          height="310"
+          fill="url(#grid)"/>
+
+    <ellipse cx="550"
+             cy="150"
+             rx="480"
+             ry="200"
+             fill="url(#ambient)"/>
+
+    <!-- Animated scanner -->
+
+    <rect x="0"
+          y="-80"
+          width="1100"
+          height="80"
+          fill="url(#scanGradient)">
+
+      <animate attributeName="y"
+               values="-80;310"
+               dur="10s"
+               repeatCount="indefinite"/>
+
+    </rect>
+
+    <!-- Circuit traces -->
+
+    <g fill="none"
+       stroke="url(#circuitGradient)"
+       stroke-width="1.6"
+       stroke-linecap="round"
+       stroke-linejoin="round">
+
+      <!-- Left -->
+
+      <path d="M0 65H115L160 110H245"/>
+      <path d="M0 95H85L130 140H225"/>
+      <path d="M0 250H115L160 205H245"/>
+      <path d="M0 280H155L190 245H255"/>
+      <path d="M65 0V35L100 70"/>
+      <path d="M45 310V290L85 250"/>
+
+      <!-- Right -->
+
+      <path d="M1100 65H985L940 110H855"/>
+      <path d="M1100 95H1015L970 140H875"/>
+      <path d="M1100 250H985L940 205H855"/>
+      <path d="M1100 280H945L910 245H845"/>
+      <path d="M1035 0V35L1000 70"/>
+      <path d="M1055 310V290L1015 250"/>
+
+    </g>
+
+    <!-- Animated electrical signals -->
+
+    <g fill="none"
+       stroke-width="2.5"
+       stroke-linecap="round"
+       filter="url(#glow)">
+
+      <path d="M0 65H115L160 110H245"
+            stroke="#38bdf8"
+            stroke-dasharray="18 300">
+
+        <animate attributeName="stroke-dashoffset"
+                 values="318;0"
+                 dur="4s"
+                 repeatCount="indefinite"/>
+
+      </path>
+
+      <path d="M0 95H85L130 140H225"
+            stroke="#a78bfa"
+            stroke-dasharray="10 300">
+
+        <animate attributeName="stroke-dashoffset"
+                 values="310;0"
+                 dur="7s"
+                 repeatCount="indefinite"/>
+
+      </path>
+
+      <path d="M0 250H115L160 205H245"
+            stroke="#2dd4bf"
+            stroke-dasharray="14 300">
+
+        <animate attributeName="stroke-dashoffset"
+                 values="314;0"
+                 dur="5.5s"
+                 repeatCount="indefinite"/>
+
+      </path>
+
+      <path d="M1100 65H985L940 110H855"
+            stroke="#a78bfa"
+            stroke-dasharray="18 300">
+
+        <animate attributeName="stroke-dashoffset"
+                 values="318;0"
+                 dur="4.8s"
+                 repeatCount="indefinite"/>
+
+      </path>
+
+      <path d="M1100 95H1015L970 140H875"
+            stroke="#2dd4bf"
+            stroke-dasharray="10 300">
+
+        <animate attributeName="stroke-dashoffset"
+                 values="310;0"
+                 dur="7.5s"
+                 repeatCount="indefinite"/>
+
+      </path>
+
+      <path d="M1100 250H985L940 205H855"
+            stroke="#38bdf8"
+            stroke-dasharray="14 300">
+
+        <animate attributeName="stroke-dashoffset"
+                 values="314;0"
+                 dur="6s"
+                 repeatCount="indefinite"/>
+
+      </path>
+
+    </g>
+
+    <!-- Circuit terminals -->
+
+    <g fill="#38bdf8" filter="url(#glow)">
+
+      <circle cx="245" cy="110" r="3.5">
+        <animate attributeName="opacity"
+                 values=".25;1;.25"
+                 dur="2.5s"
+                 repeatCount="indefinite"/>
+      </circle>
+
+      <circle cx="225" cy="140" r="2.5" opacity=".65"/>
+
+      <circle cx="245" cy="205" r="3.5">
+        <animate attributeName="opacity"
+                 values="1;.2;1"
+                 dur="3s"
+                 repeatCount="indefinite"/>
+      </circle>
+
+      <circle cx="255" cy="245" r="2.5" opacity=".65"/>
+
+      <circle cx="855" cy="110" r="3.5">
+        <animate attributeName="opacity"
+                 values="1;.2;1"
+                 dur="2.8s"
+                 repeatCount="indefinite"/>
+      </circle>
+
+      <circle cx="875" cy="140" r="2.5" opacity=".65"/>
+
+      <circle cx="855" cy="205" r="3.5">
+        <animate attributeName="opacity"
+                 values=".25;1;.25"
+                 dur="3.2s"
+                 repeatCount="indefinite"/>
+      </circle>
+
+      <circle cx="845" cy="245" r="2.5" opacity=".65"/>
+
+    </g>
+
+    <!-- Floating particles -->
+
+    <g fill="#7dd3fc">
+
+      <circle cx="190" cy="50" r="1.8">
+
+        <animate attributeName="cy"
+                 values="50;40;50"
+                 dur="5s"
+                 repeatCount="indefinite"/>
+
+        <animate attributeName="opacity"
+                 values=".1;.8;.1"
+                 dur="5s"
+                 repeatCount="indefinite"/>
+
+      </circle>
+
+      <circle cx="275" cy="285" r="1.6">
+
+        <animate attributeName="cy"
+                 values="285;270;285"
+                 dur="6s"
+                 repeatCount="indefinite"/>
+
+        <animate attributeName="opacity"
+                 values=".2;.9;.2"
+                 dur="6s"
+                 repeatCount="indefinite"/>
+
+      </circle>
+
+      <circle cx="910" cy="45" r="1.8">
+
+        <animate attributeName="cy"
+                 values="45;60;45"
+                 dur="4s"
+                 repeatCount="indefinite"/>
+
+        <animate attributeName="opacity"
+                 values=".2;.8;.2"
+                 dur="4s"
+                 repeatCount="indefinite"/>
+
+      </circle>
+
+      <circle cx="820" cy="280" r="1.5">
+
+        <animate attributeName="cy"
+                 values="280;265;280"
+                 dur="7s"
+                 repeatCount="indefinite"/>
+
+        <animate attributeName="opacity"
+                 values=".1;.8;.1"
+                 dur="7s"
+                 repeatCount="indefinite"/>
+
+      </circle>
+
+    </g>
+
+    <!-- Name -->
+
+    <text x="550"
+          y="132"
+          text-anchor="middle"
+          font-family="Arial, Helvetica, sans-serif"
+          font-size="57"
+          font-weight="700"
+          letter-spacing="-1.5"
+          fill="url(#nameGradient)">Vladimir Kozik</text>
+
+    <!-- Animated separator -->
+
+    <rect x="495"
+          y="153"
+          width="110"
+          height="2.5"
+          rx="1.25"
+          fill="url(#accentGradient)"
+          filter="url(#glow)">
+
+      <animate attributeName="opacity"
+               values=".45;1;.45"
+               dur="4s"
+               repeatCount="indefinite"/>
+
+    </rect>
+
+    <!-- Professional title -->
+
+    <text x="550"
+          y="192"
+          text-anchor="middle"
+          font-family="Arial, Helvetica, sans-serif"
+          font-size="23"
+          font-weight="500"
+          fill="#bae6fd">Full Stack Developer</text>
+
+    <!-- Academic background -->
+
+    <text x="550"
+          y="225"
+          text-anchor="middle"
+          font-family="Arial, Helvetica, sans-serif"
+          font-size="17"
+          letter-spacing=".3"
+          fill="#a8bbd3">Electronic Engineering Student · UTN</text>
+
+  </g>
+
+  <!-- Outer border -->
+
+  <rect x=".75"
+        y=".75"
+        width="1098.5"
+        height="308.5"
+        rx="18"
+        fill="none"
+        stroke="#38bdf8"
+        stroke-opacity=".22"
+        stroke-width="1.5"/>
+
 </svg>
